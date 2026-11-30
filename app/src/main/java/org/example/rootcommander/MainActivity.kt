@@ -301,7 +301,7 @@ class MainActivity : Activity() {
             val result = try {
                 val p = ProcessBuilder(if (root) listOf("su", "-c", cmd)
                     else listOf("/system/bin/sh", "-c", cmd)).redirectErrorStream(true).start()
-                val output = StringBuilder()
+                val output = StringBuffer()
                 val reader = Thread {
                     try { p.inputStream.bufferedReader().useLines { lines ->
                         for (line in lines) {
